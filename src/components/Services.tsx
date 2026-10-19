@@ -32,7 +32,7 @@ const SERVICOS = [
 export default function Services() {
   return (
     <section id="servicos">
-      <h2>O que a gente conserta</h2>
+      <h2>Nossos Serviços:</h2>
       <div className="grid">
         {SERVICOS.map((s) => (
           <div className="card" key={s.titulo}>

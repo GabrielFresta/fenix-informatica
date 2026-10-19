@@ -15,7 +15,7 @@
   padding-bottom: env(safe-area-inset-bottom, 0px);
 }
 
-/* ===== Base ===== */
+/* Base */
 html {
   scroll-padding-top: env(safe-area-inset-top, 0px);
   scroll-behavior: smooth;
@@ -117,7 +117,7 @@ header {
   font-weight: 600;
 }
 
-/* ===== Botões ===== */
+/* Botões */
 .btn {
   display: inline-block;
   text-align: center;
@@ -142,7 +142,7 @@ header {
     inset 0 0 12px #2f6bff55;
 }
 
-/* ===== Destaque (topo da página) ===== */
+/* Destaque (topo da página) */
 .hero {
   padding: 56px 0 72px;
   display: grid;
@@ -274,27 +274,21 @@ h2 {
   font-size: 1.1rem;
 }
 
-/* Rodapé e botão fixo do WhatsApp */
+/* Rodapé */
 footer {
   border-top: 1px solid var(--line);
-  padding: 26px 16px 96px;
+  padding: 26px 16px;
   color: var(--muted);
   font-size: 0.9rem;
   text-align: center;
 }
-.wpp {
-  position: fixed;
-  right: 16px;
-  bottom: calc(16px + env(safe-area-inset-bottom, 0px));
-  background: #25d366;
-  color: #05060d;
-  font-weight: 600;
-  padding: 14px 20px;
-  border-radius: 999px;
-  text-decoration: none;
-  box-shadow:
-    0 0 10px #25d366,
-    0 0 28px #25d366aa;
+
+footer p {
+  margin: 0 0 6px;
+}
+
+footer a {
+  color: var(--text);
 }
 
 /* Telas grandes (a partir de 800px) */
