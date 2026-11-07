@@ -1,6 +1,26 @@
+import { useEffect, useState } from "react";
 import { whatsappLink } from "../config";
 
+const IMAGENS = [
+  { src: "/img/letreiro.jpg", alt: "Letreiro neon da Fênix Informática" },
+  { src: "/img/fachada.jpg", alt: "Fachada da Fênix Informática" },
+];
+
+const INTERVALO_MS = 4000;
+
 export default function Hero() {
+  const [atual, setAtual] = useState(0);
+
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    const id = setInterval(() => {
+      setAtual((i) => (i + 1) % IMAGENS.length);
+    }, INTERVALO_MS);
+
+    return () => clearInterval(id);
+  }, []);
+
   return (
     <div className="hero">
       <div>
@@ -25,13 +45,18 @@ export default function Hero() {
         </div>
       </div>
       <div>
-        <figure className="sign">
-          <img
-            src="/img/letreiro.jpg"
-            width={640}
-            height={544}
-            alt="Letreiro neon da Fênix Informática"
-          />
+        <figure className="carousel">
+          {IMAGENS.map((img, i) => (
+            <img
+              key={img.src}
+              className={i === atual ? "slide ativo" : "slide"}
+              src={img.src}
+              alt={img.alt}
+              width={640}
+              height={544}
+              aria-hidden={i !== atual}
+            />
+          ))}
         </figure>
         <div className="badge">
           <b>90 dias</b>de garantia nos notebooks usados que vendemos.
